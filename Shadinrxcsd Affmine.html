@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rewards Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#0b1020;
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(59,130,246,0.15);
+filter:blur(120px);
+left:-100px;
+top:-100px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(34,197,94,0.15);
+filter:blur(120px);
+right:-100px;
+bottom:-100px;
+z-index:-1;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+.hero{
+padding:80px 0 120px;
+text-align:center;
+position:relative;
+}
+
+.topbar{
+display:inline-flex;
+align-items:center;
+gap:10px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.1);
+padding:10px 22px;
+border-radius:50px;
+margin-bottom:35px;
+backdrop-filter:blur(10px);
+font-weight:700;
+}
+
+.hero h1{
+font-size:68px;
+font-weight:900;
+line-height:1.1;
+max-width:900px;
+margin:auto;
+}
+
+.hero h1 span{
+background:linear-gradient(90deg,#22c55e,#3b82f6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:20px;
+color:#cbd5e1;
+max-width:760px;
+margin:30px auto;
+line-height:1.8;
+}
+
+.cta-wrapper{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:40px;
+}
+
+.cta-btn{
+text-decoration:none;
+color:#fff;
+padding:20px 36px;
+font-size:18px;
+font-weight:800;
+border-radius:18px;
+background:linear-gradient(135deg,#22c55e,#16a34a);
+box-shadow:0 15px 40px rgba(34,197,94,0.35);
+transition:0.3s ease;
+position:relative;
+overflow:hidden;
+}
+
+.cta-btn::before{
+content:'';
+position:absolute;
+width:120px;
+height:100%;
+background:rgba(255,255,255,0.2);
+left:-140px;
+top:0;
+transform:skewX(-25deg);
+transition:0.5s;
+}
+
+.cta-btn:hover::before{
+left:130%;
+}
+
+.cta-btn:hover{
+transform:translateY(-6px) scale(1.03);
+}
+
+.cards{
+margin-top:70px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.08);
+padding:35px;
+border-radius:28px;
+backdrop-filter:blur(15px);
+text-align:left;
+}
+
+.card h3{
+font-size:22px;
+margin:18px 0 10px;
+}
+
+.card p{
+font-size:15px;
+color:#cbd5e1;
+line-height:1.7;
+}
+
+.stats{
+padding:40px 0 80px;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.stat-box{
+background:linear-gradient(145deg,rgba(255,255,255,0.07),rgba(255,255,255,0.03));
+padding:35px;
+text-align:center;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.stat-box h2{
+font-size:42px;
+margin-bottom:12px;
+background:linear-gradient(90deg,#22c55e,#3b82f6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.reviews{
+padding:80px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:48px;
+font-weight:900;
+margin-bottom:60px;
+}
+
+.review-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:28px;
+}
+
+.review-card{
+background:rgba(255,255,255,0.05);
+padding:35px;
+border-radius:28px;
+border:1px solid rgba(255,255,255,0.08);
+position:relative;
+overflow:hidden;
+}
+
+.review-card::before{
+content:'★★★★★';
+position:absolute;
+right:20px;
+top:18px;
+font-size:18px;
+color:#facc15;
+}
+
+.review-card p{
+color:#dbe4f1;
+line-height:1.8;
+font-size:16px;
+margin-top:25px;
+}
+
+.user{
+display:flex;
+align-items:center;
+gap:14px;
+margin-top:28px;
+}
+
+.avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(135deg,#22c55e,#3b82f6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+font-size:20px;
+}
+
+.verify{
+padding:90px 0;
+text-align:center;
+}
+
+.verify-box{
+background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));
+padding:60px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.verify-box h2{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.verify-box p{
+font-size:18px;
+color:#cbd5e1;
+max-width:750px;
+margin:auto;
+line-height:1.8;
+}
+
+.badges{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+margin-top:40px;
+}
+
+.badge{
+background:rgba(255,255,255,0.08);
+padding:16px 26px;
+border-radius:16px;
+font-weight:700;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.final{
+padding:90px 0 120px;
+text-align:center;
+}
+
+.final h2{
+font-size:58px;
+font-weight:900;
+margin-bottom:25px;
+}
+
+.final p{
+font-size:20px;
+color:#cbd5e1;
+margin-bottom:45px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid rgba(255,255,255,0.08);
+color:#94a3b8;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:42px;
+}
+.section-title,.verify-box h2,.final h2{
+font-size:34px;
+}
+.hero p,.final p{
+font-size:17px;
+}
+.cta-btn{
+width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="container">
+
+<div class="topbar">✔ VERIFIED REWARD MEMBERSHIP</div>
+
+<h1>Get Access To <span>Premium Cash Rewards</span> & Exclusive Gift Card Offers</h1>
+
+<p>Thousands of users are already unlocking high-value reward opportunities every day through our secure and trusted rewards platform.</p>
+
+<div class="cta-wrapper">
+<a href="https://www.af9m8trk.com/BVV117DE/5JY122KX/?s1=CashApp850shadinrxcsd" class="cta-btn">🎁 Gift Card 850</a>
+<a href="https://www.af9m8trk.com/BVV117DE/3AF122KW/?s1=CashApp650shadinrxcsd" class="cta-btn">💵 Free Rewards Cash $650</a>
+<a href="#" class="cta-btn">🚀 Instant Signup Bonus</a>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>⚡ Fast Approval</h3>
+<p>Quick signup process designed for maximum conversions and smooth user experience on all devices.</p>
+</div>
+
+<div class="card">
+<h3>🔒 Secure Platform</h3>
+<p>Protected with advanced SSL security and trusted verification systems for safe participation.</p>
+</div>
+
+<div class="card">
+<h3>🎯 Exclusive Rewards</h3>
+<p>Unlock trending offers, high-value gift cards, and premium member-only opportunities instantly.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="stats">
+<div class="container">
+<div class="stats-grid">
+<div class="stat-box">
+<h2>320K+</h2>
+<p>Members Joined</p>
+</div>
+
+<div class="stat-box">
+<h2>4.9★</h2>
+<p>Average Rating</p>
+</div>
+
+<div class="stat-box">
+<h2>97%</h2>
+<p>Positive Reviews</p>
+</div>
+
+<div class="stat-box">
+<h2>24/7</h2>
+<p>Secure Access</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="reviews">
+<div class="container">
+<h2 class="section-title">What Members Are Saying</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+<p>“The layout looked professional and trustworthy. Signup was fast and simple. Definitely one of the best reward platforms I've used.”</p>
+<div class="user">
+<div class="avatar">J</div>
+<div>
+<h4>Jessica Miller</h4>
+<span>Verified Member</span>
+</div>
+</div>
+</div>
+
+<div class="review-card">
+<p>“I was surprised by how smooth everything worked on mobile. Clean design, secure experience, and premium reward offers.”</p>
+<div class="user">
+<div class="avatar">D</div>
+<div>
+<h4>Daniel Roberts</h4>
+<span>Verified User</span>
+</div>
+</div>
+</div>
+
+<div class="review-card">
+<p>“Very modern platform with real-looking verification and high-quality offers. I recommended it to my friends immediately.”</p>
+<div class="user">
+<div class="avatar">A</div>
+<div>
+<h4>Amanda Taylor</h4>
+<span>Premium Member</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="verify">
+<div class="container">
+<div class="verify-box">
+<h2>Trusted & Secure Reward Experience</h2>
+<p>Our platform uses encrypted systems, verified access technology, and optimized mobile performance to provide a seamless signup experience for users worldwide.</p>
+
+<div class="badges">
+<div class="badge">✔ SSL Protected</div>
+<div class="badge">✔ Trusted Verification</div>
+<div class="badge">✔ Mobile Optimized</div>
+<div class="badge">✔ Fast User Access</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="final">
+<div class="container">
+<h2>Claim Your Rewards Before They Expire</h2>
+<p>Limited-time reward opportunities are available now for eligible users.</p>
+
+<div class="cta-wrapper">
+<a href="https://www.af9m8trk.com/BVV117DE/5JY122KX/?s1=CashApp850shadinrxcsd" class="cta-btn">🎁 Gift Card 850</a>
+<a href="https://www.af9m8trk.com/BVV117DE/3AF122KW/?s1=CashApp650shadinrxcsd" class="cta-btn">💵 Free Rewards Cash $650</a>
+<a href="#" class="cta-btn">🚀 Instant Signup Bonus</a>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Rewards Vault — Secure Reward Promotions Platform
+</footer>
+
+</body>
+</html>
